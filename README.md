@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio Website
+
+A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS.
+
+## Features
+
+- 🎨 Modern and responsive design
+- 📱 Mobile-friendly navigation
+- 🎯 Organized data structure in `src/utils/data.ts`
+- 🖼️ Skill icons with category filtering
+- 📄 All content easily editable in one place
+- 🌙 Dark mode support
+- ⚡ Fast and optimized with Next.js
 
 ## Getting Started
 
-First, run the development server:
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view your portfolio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── layout.tsx      # Root layout
+│   ├── page.tsx        # Main page
+│   └── globals.css     # Global styles
+├── components/         # React components
+│   ├── Hero.tsx
+│   ├── About.tsx
+│   ├── Skills.tsx
+│   ├── Projects.tsx
+│   ├── Experience.tsx
+│   ├── Education.tsx
+│   ├── Certifications.tsx
+│   ├── Contact.tsx
+│   └── Navigation.tsx
+└── utils/
+    └── data.ts         # All portfolio data (EDIT THIS!)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+public/
+├── skills/            # Skill icon images (PNG format)
+└── resume.pdf        # Your resume PDF
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Customization
 
-## Deploy on Vercel
+### Updating Your Information
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All your portfolio data is stored in `src/utils/data.ts`. Simply edit this file to update:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Personal information (name, title, bio, contact)
+- Skills (add/remove skills and their icons)
+- Projects (add your projects with links)
+- Work experience
+- Education
+- Certifications
+
+### Adding Skill Icons
+
+1. Download skill icons (PNG format, 128x128px recommended)
+2. Place them in `public/skills/` directory
+3. Update the `icon` path in `src/utils/data.ts` to match the filename
+
+See `SKILLS_ICONS_README.md` for detailed instructions.
+
+### Adding Projects
+
+Edit the `projects` array in `src/utils/data.ts`:
+
+```typescript
+{
+  id: "unique-id",
+  title: "Project Name",
+  description: "Short description",
+  longDescription: "Detailed description",
+  technologies: ["React", "Node.js"],
+  githubUrl: "https://github.com/...",
+  liveUrl: "https://your-project.com", // Optional
+  imageUrl: "/project-image.png", // Optional
+  featured: true,
+}
+```
+
+### Adding Experience
+
+Edit the `experiences` array in `src/utils/data.ts`:
+
+```typescript
+{
+  id: "unique-id",
+  company: "Company Name",
+  position: "Your Position",
+  location: "City, Country",
+  startDate: "2023-01",
+  endDate: "Present", // or "2024-12"
+  description: [
+    "Achievement or responsibility 1",
+    "Achievement or responsibility 2",
+  ],
+  technologies: ["React", "TypeScript"],
+}
+```
+
+## Technologies Used
+
+- **Next.js 16** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **React** - UI library
+
+## License
+
+This project is open source and available for personal use.
+
+## Support
+
+For questions or issues, please open an issue on GitHub.
